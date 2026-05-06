@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>João Gabriel — Desenvolvedor de Landing Pages Premium</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><rect width=%27100%27 height=%27100%27 rx=%2720%27 fill=%27%2310B981%27/><text y=%27.9em%27 font-size=%2765%27 x=%2750%27 text-anchor=%27middle%27 font-family=%27sans-serif%27 font-weight=%27bold%27 fill=%27%23050505%27>JG</text></svg>" />
+  <meta property="og:title" content="João Gabriel — Desenvolvedor de Landing Pages Premium" />
+  <meta property="og:description" content="Desenvolvo ecossistemas digitais com design premium, código limpo e foco total em resultados." />
+  <meta property="og:type" content="website" />
+  <meta name="description" content="Desenvolvedor especializado em Landing Pages premium que convertem visitantes em clientes. HTML5, React, Next.js, Tailwind CSS." />
+ 
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+ 
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg:      '#050505',
+            primary: '#064E3B',
+            accent:  '#10B981',
+            fore:    '#F9FAFB',
+            muted:   '#9CA3AF',
+          },
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            body:    ['DM Sans', 'sans-serif'],
+          },
+          boxShadow: {
+            glow:   '0 0 30px rgba(16,185,129,0.35)',
+            'glow-lg':'0 0 60px rgba(16,185,129,0.25)',
+          },
+          backgroundImage: {
+            'radial-green': 'radial-gradient(ellipse 80% 60% at 50% 0%, rgba(6,78,59,0.55) 0%, transparent 70%)',
+            'card-shine':   'linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 60%)',
+          },
+          animation: {
+            'fade-up':    'fadeUp 0.8s ease forwards',
+            'fade-in':    'fadeIn 1s ease forwards',
+            'pulse-slow': 'pulse 4s ease-in-out infinite',
+            'float':      'float 6s ease-in-out infinite',
+            'spin-slow':  'spin 20s linear infinite',
+          },
+          keyframes: {
+            fadeUp:  { from: { opacity: 0, transform: 'translateY(40px)' }, to: { opacity: 1, transform: 'translateY(0)' } },
+            fadeIn:  { from: { opacity: 0 }, to: { opacity: 1 } },
+            float:   { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-18px)' } },
+          },
+        },
+      },
+    }
+  </script>
+ 
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    body {
+      background-color: #050505;
+      color: #F9FAFB;
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+ 
+    /* ── Scrollbar ──────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #050505; }
+    ::-webkit-scrollbar-thumb { background: #10B981; border-radius: 9999px; }
+ 
+    /* ── Noise texture overlay ──────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+ 
+    /* ── Glass effect ───────────────────────────── */
+    .glass {
+      background: rgba(6, 78, 59, 0.15);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(16, 185, 129, 0.18);
+    }
+    .glass-dark {
+      background: rgba(5, 5, 5, 0.7);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(16, 185, 129, 0.12);
+    }
+ 
+    /* ── Glow button ────────────────────────────── */
+    .btn-glow {
+      position: relative;
+      overflow: hidden;
+      background: #10B981;
+      color: #050505;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      transition: all 0.3s ease;
+    }
+    .btn-glow::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .btn-glow:hover {
+      box-shadow: 0 0 35px rgba(16,185,129,0.6), 0 0 70px rgba(16,185,129,0.2);
+      transform: translateY(-2px);
+    }
+    .btn-glow:hover::before { opacity: 1; }
+ 
+    .btn-outline {
+      border: 1.5px solid rgba(16,185,129,0.5);
+      color: #10B981;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      background: transparent;
+    }
+    .btn-outline:hover {
+      background: rgba(16,185,129,0.08);
+      border-color: #10B981;
+      box-shadow: 0 0 20px rgba(16,185,129,0.25);
+    }
+ 
+    /* ── Reveal animation ───────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.9s cubic-bezier(.16,1,.3,1), transform 0.9s cubic-bezier(.16,1,.3,1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+ 
+    /* ── Project card ───────────────────────────── */
+    .project-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.25rem;
+      border: 1px solid rgba(16,185,129,0.14);
+      background: linear-gradient(145deg, rgba(6,78,59,0.25) 0%, rgba(5,5,5,0.8) 100%);
+      transition: transform 0.4s cubic-bezier(.16,1,.3,1), box-shadow 0.4s ease, border-color 0.3s;
+    }
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 70px rgba(16,185,129,0.18), 0 0 0 1px rgba(16,185,129,0.3);
+      border-color: rgba(16,185,129,0.4);
+    }
+    .project-card .img-wrap { overflow: hidden; }
+    .project-card .img-wrap img {
+      transition: transform 0.6s cubic-bezier(.16,1,.3,1);
+      width: 100%;
+      object-fit: cover;
+    }
+    .project-card:hover .img-wrap img { transform: scale(1.06); }
+ 
+    /* ── Skill badge ────────────────────────────── */
+    .skill-badge {
+      border: 1px solid rgba(16,185,129,0.2);
+      background: rgba(6,78,59,0.18);
+      transition: all 0.3s ease;
+    }
+    .skill-badge:hover {
+      background: rgba(16,185,129,0.12);
+      border-color: rgba(16,185,129,0.5);
+      box-shadow: 0 0 20px rgba(16,185,129,0.2);
+      transform: translateY(-4px);
+    }
+ 
+    /* ── Grid decoration ────────────────────────── */
+    .grid-dots {
+      background-image: radial-gradient(circle, rgba(16,185,129,0.15) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+ 
+    /* ── Gradient text ──────────────────────────── */
+    .text-gradient {
+      background: linear-gradient(135deg, #10B981 0%, #34D399 50%, #6EE7B7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+ 
+    /* ── Horizontal scrolling ticker ────────────── */
+    .ticker-wrap { overflow: hidden; }
+    .ticker-content {
+      display: flex;
+      white-space: nowrap;
+      animation: ticker 28s linear infinite;
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+ 
+    /* ── Nav link underline ─────────────────────── */
+    .nav-link {
+      position: relative;
+      color: #9CA3AF;
+      transition: color 0.3s;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0; right: 0;
+      height: 1px;
+      background: #10B981;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .nav-link:hover { color: #F9FAFB; }
+    .nav-link:hover::after { transform: scaleX(1); }
+ 
+    /* ── Staggered animation delays ─────────────── */
+    .delay-100 { transition-delay: 100ms; }
+    .delay-200 { transition-delay: 200ms; }
+    .delay-300 { transition-delay: 300ms; }
+    .delay-400 { transition-delay: 400ms; }
+    .delay-500 { transition-delay: 500ms; }
+    .delay-600 { transition-delay: 600ms; }
+    /* ── Acessibilidade: reduzir movimento ─────────── */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .ticker-content { animation: none !important; }
+      .animate-float, .animate-spin-slow, .animate-pulse-slow { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="font-body relative">
+ 
+  <!-- ╔══════════════════════════════════════════╗ -->
+  <!--  NAVBAR                                      -->
+  <!-- ╚══════════════════════════════════════════╝ -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 py-4">
+ 
+        <!-- Logo -->
+        <a href="#hero" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-xl bg-accent flex items-center justify-center font-display font-extrabold text-bg text-base shadow-glow">
+            JG
+          </div>
+          <span class="font-display font-bold text-fore text-lg hidden sm:block">João Gabriel</span>
+        </a>
+ 
+        <!-- Desktop nav -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#sobre" class="nav-link text-sm font-medium">Sobre</a>
+          <a href="#skills" class="nav-link text-sm font-medium">Skills</a>
+          <a href="#projetos" class="nav-link text-sm font-medium">Projetos</a>
+          <a href="#contato" class="nav-link text-sm font-medium">Contato</a>
+        </nav>
+ 
+        <!-- CTA -->
+        <div class="flex items-center gap-3">
+          <a href="https://wa.me/5538991260787?text=Ol%C3%A1%20Jo%C3%A3o%20Gabriel%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20um%20or%C3%A7amento."
+             target="_blank" rel="noopener noreferrer"
+             class="btn-glow px-5 py-2.5 rounded-xl text-sm hidden sm:inline-flex items-center gap-2">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.554 4.122 1.522 5.852L.057 23.943l6.243-1.437A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.88 0-3.645-.518-5.16-1.42l-.368-.219-3.807.876.906-3.714-.242-.38A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            Solicitar Projeto
+          </a>
+          <!-- Mobile hamburger -->
+          <button id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden text-muted hover:text-fore transition-colors p-2" aria-label="Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden glass-dark border-t border-accent/10 px-6 py-5 space-y-4">
+      <a href="#sobre"   class="block text-muted hover:text-fore transition-colors py-1" onclick="closeMobile()">Sobre</a>
+      <a href="#skills"  class="block text-muted hover:text-fore transition-colors py-1" onclick="closeMobile()">Skills</a>
+      <a href="#projetos"class="block text-muted hover:text-fore transition-colors py-1" onclick="closeMobile()">Projetos</a>
+      <a href="#contato" class="block text-muted hover:text-fore transition-colors py-1" onclick="closeMobile()">Contato</a>
+      <a href="https://wa.me/5538991260787?text=Ol%C3%A1%20Jo%C3%A3o%20Gabriel%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20um%20or%C3%A7amento."
+         target="_blank" rel="noopener noreferrer" class="btn-glow w-full py-3 rounded-xl text-sm flex items-center justify-center gap-2" onclick="closeMobile()">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.554 4.122 1.522 5.852L.057 23.943l6.243-1.437A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.88 0-3.645-.518-5.16-1.42l-.368-.219-3.807.876.906-3.714-.242-.38A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Solicitar Projeto
+      </a>
+    </div>
+  </header>
+ 
+ 
+  <!-- ╔══════════════════════════════════════════╗ -->
+  <!--  HERO                                        -->
+  <!-- ╚══════════════════════════════════════════╝ -->
+  <section id="hero" class="relative min-h-screen flex flex-col items-center justify-center pt-24 pb-16 px-6 overflow-hidden">
+ 
+    <!-- Background radial glow -->
+    <div class="absolute inset-0 bg-radial-green pointer-events-none"></div>
+ 
+    <!-- Dot grid -->
+    <div class="absolute inset-0 grid-dots opacity-30 pointer-events-none"></div>
+ 
+    <!-- Decorative orbiting ring -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full border border-accent/10 animate-spin-slow pointer-events-none hidden lg:block"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[450px] h-[450px] rounded-full border border-accent/5 animate-spin-slow pointer-events-none hidden lg:block" style="animation-direction:reverse;animation-duration:30s"></div>
+ 
+    <div class="relative z-10 max-w-5xl mx-auto text-center">
+ 
+      <!-- Eyebrow tag -->
+      <div class="reveal inline-flex items-center gap-2 glass px-4 py-2 rounded-full mb-8">
+        <span class="w-2 h-2 bg-accent rounded-full animate-pulse-slow"></span>
+        <span class="text-accent text-xs font-display font-semibold uppercase tracking-widest">Disponível para novos projetos</span>
+      </div>
+ 
+      <!-- Main heading -->
+      <h1 class="reveal delay-100 font-display font-extrabold text-5xl sm:text-6xl lg:text-8xl leading-none tracking-tight mb-6">
+        Transformo<br/>
+        <span class="text-gradient">visitantes</span><br/>
+        em clientes.
+      </h1>
+ 
+      <!-- Subheading -->
+      <p class="reveal delay-200 text-muted text-lg sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+        Desenvolvo ecossistemas digitais com design premium, código limpo e foco total em resultados de negócio — da ideia à conversão.
+      </p>
+ 
+      <!-- CTAs -->
+      <div class="reveal delay-300 flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+        <a href="https://wa.me/5538991260787?text=Ol%C3%A1%20Jo%C3%A3o%20Gabriel%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20um%20or%C3%A7amento."
+           target="_blank" rel="noopener noreferrer"
+           class="btn-glow px-8 py-4 rounded-2xl text-base flex items-center gap-3 w-full sm:w-auto justify-center">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.554 4.122 1.522 5.852L.057 23.943l6.243-1.437A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.88 0-3.645-.518-5.16-1.42l-.368-.219-3.807.876.906-3.714-.242-.38A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Solicitar Orçamento
+        </a>
+        <a href="#projetos" class="btn-outline px-8 py-4 rounded-2xl text-base w-full sm:w-auto text-center">
+          Ver Projetos →
+        </a>
+      </div>
+ 
+      <!-- Stats row -->
+      <div class="reveal delay-400 grid grid-cols-3 gap-4 max-w-sm mx-auto sm:max-w-md">
+        <div class="glass rounded-2xl px-4 py-4 text-center">
+          <div class="font-display font-extrabold text-2xl text-accent">4+</div>
+          <div class="text-muted text-xs mt-1">Projetos</div>
+        </div>
+        <div class="glass rounded-2xl px-4 py-4 text-center">
+          <div class="font-display font-extrabold text-2xl text-accent">100%</div>
+          <div class="text-muted text-xs mt-1">Responsivo</div>
+        </div>
+        <div class="glass rounded-2xl px-4 py-4 text-center">
+          <div class="font-display font-extrabold text-2xl text-accent">∞</div>
+          <div class="text-muted text-xs mt-1">Dedicação</div>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-float">
+      <span class="text-muted text-xs tracking-widest uppercase font-display">Scroll</span>
+      <div class="w-px h-8 bg-gradient-to-b from-accent to-transparent"></div>
+    </div>
+  </section>
+ 
+ 
+  <!-- ╔══════════════════════════════════════════╗ -->
+  <!--  TICKER BAND                                 -->
+  <!-- ╚══════════════════════════════════════════╝ -->
+  <div class="relative py-4 border-y border-accent/15 overflow-hidden bg-primary/10">
+    <div class="ticker-wrap">
+      <div class="ticker-content">
+        <!-- First copy -->
+        <span class="inline-flex items-center gap-8 pr-8" aria-hidden="true">
+          <span class="text-accent/60 font-display font-semibold text-sm uppercase tracking-widest">Landing Pages</span>
+          <span class="text-fore/20">✦</span>
+          <span class="text-accent/60 font-display font-semibold text-sm uppercase tracking-widest">Alta Conversão</span>
+          <span class="text-fore/20">✦</span>
+          <span class="text-accent/60 font-display font-semibold text-sm uppercase tracking-widest">Design Premium</span>
+          <span class="text-fore/20">✦</span>
+          <span class="text-accent/60 font-display font-semibold text-sm uppercase tracking-widest">React & Next.js</span>
+          <span class="text-fore/20">✦</span>
+          <span class="text-accent/60 font-display font-semibold text-sm uppercase tracking-widest">Mobile First</span>
+          <span class="text-fore/20">✦</span>
+          <span class="text-accent/60 font-display font-semibold text-sm uppercase tracking-widest">SEO Otimizado</span>
+          <span class="text-fore/20">✦</span>
+          <span class="text-accent/60 font-display font-semibold text-sm uppercase tracking-widest">UI/UX de Elite</span>
+          <span class="text-fore/20">✦</span>
+          <span class="text-accent/60 font-display font-semibold text-sm uppercase tracking-widest">Código Limpo</span>
+          <span class="text-fore/20">✦</span>
+        </span>
+        <!-- Second copy (seamless loop) -->
+        <span class="inline-flex items-center gap-8 pr-8" aria-hidden="true">
+          <span class="text-accent/60 font-display font-semibold text-sm uppercase tracking-widest">Landing Pages</span>
+          <span class="text-fore/20">✦</span>
+          <span class="text-accent/60 font-display font-semibold text-sm uppercase tracking-widest">Alta Conversão</span>
+          <span class="text-fore/20">✦</span>
+          <span class="text-accent/60 font-display font-semibold text-sm uppercase tracking-widest">Design Premium</span>
+          <span class="text-fore/20">✦</span>
+          <span class="text-accent/60 font-display font-semibold text-sm uppercase tracking-widest">React & Next.js</span>
+          <span class="text-fore/20">✦</span>
+          <span class="text-accent/60 font-display font-semibold text-sm uppercase tracking-widest">Mobile First</span>
+          <span class="text-fore/20">✦</span>
+          <span class="text-accent/60 font-display font-semibold text-sm uppercase tracking-widest">SEO Otimizado</span>
+          <span class="text-fore/20">✦</span>
+          <span class="text-accent/60 font-display font-semibold text-sm uppercase tracking-widest">UI/UX de Elite</span>
+          <span class="text-fore/20">✦</span>
+          <span class="text-accent/60 font-display font-semibold text-sm uppercase tracking-widest">Código Limpo</span>
+          <span class="text-fore/20">✦</span>
+        </span>
+      </div>
+    </div>
+  </div>
+ 
+ 
+  <!-- ╔══════════════════════════════════════════╗ -->
+  <!--  SOBRE                                       -->
+  <!-- ╚══════════════════════════════════════════╝ -->
+  <section id="sobre" class="relative py-28 px-6 overflow-hidden">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+ 
+        <!-- Left: Visual block -->
+        <div class="reveal relative">
+          <!-- Avatar blob -->
+          <div class="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96 mx-auto lg:mx-0">
+            <!-- Glow backdrop -->
+            <div class="absolute inset-0 bg-accent/20 rounded-full blur-3xl animate-pulse-slow"></div>
+            <!-- Avatar container -->
+            <div class="relative w-full h-full rounded-full border border-accent/20 overflow-hidden glass flex items-center justify-center">
+              <!-- Code-themed SVG illustration -->
+              <svg viewBox="0 0 300 300" class="w-4/5 h-4/5" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Monitor -->
+                <rect x="40" y="60" width="220" height="155" rx="14" fill="#064E3B" stroke="#10B981" stroke-width="1.5"/>
+                <rect x="54" y="74" width="192" height="127" rx="6" fill="#050505"/>
+                <!-- Code lines -->
+                <rect x="68" y="90" width="70" height="6" rx="3" fill="#10B981" opacity="0.8"/>
+                <rect x="68" y="105" width="50" height="6" rx="3" fill="#34D399" opacity="0.6"/>
+                <rect x="80" y="120" width="90" height="6" rx="3" fill="#6EE7B7" opacity="0.5"/>
+                <rect x="80" y="135" width="60" height="6" rx="3" fill="#34D399" opacity="0.6"/>
+                <rect x="68" y="150" width="40" height="6" rx="3" fill="#10B981" opacity="0.8"/>
+                <rect x="68" y="165" width="115" height="6" rx="3" fill="#9CA3AF" opacity="0.3"/>
+                <rect x="68" y="180" width="80" height="6" rx="3" fill="#10B981" opacity="0.4"/>
+                <!-- Cursor blink -->
+                <rect x="152" y="180" width="3" height="12" rx="1" fill="#10B981">
+                  <animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/>
+                </rect>
+                <!-- Stand -->
+                <rect x="120" y="215" width="60" height="10" rx="4" fill="#064E3B"/>
+                <rect x="100" y="225" width="100" height="8" rx="4" fill="#064E3B" stroke="#10B981" stroke-width="1"/>
+                <!-- Floating badges -->
+                <rect x="220" y="55" width="50" height="22" rx="6" fill="#10B981" opacity="0.9"/>
+                <text x="245" y="70" font-family="monospace" font-size="9" fill="#050505" text-anchor="middle" font-weight="bold">React</text>
+                <rect x="228" y="245" width="60" height="22" rx="6" fill="#064E3B" stroke="#10B981" stroke-width="1"/>
+                <text x="258" y="260" font-family="monospace" font-size="9" fill="#10B981" text-anchor="middle">Next.js</text>
+                <rect x="12" y="200" width="55" height="22" rx="6" fill="#064E3B" stroke="#10B981" stroke-width="1"/>
+                <text x="39" y="215" font-family="monospace" font-size="8" fill="#10B981" text-anchor="middle">Tailwind</text>
+              </svg>
+            </div>
+            <!-- Floating badge -->
+            <div class="absolute -bottom-4 -right-4 glass px-4 py-3 rounded-2xl border border-accent/30 animate-float" style="animation-delay:2s">
+              <div class="text-accent font-display font-bold text-lg">IFNMG</div>
+              <div class="text-muted text-xs">Informática p/ Internet</div>
+            </div>
+          </div>
+        </div>
+ 
+        <!-- Right: Text -->
+        <div class="space-y-6">
+          <div class="reveal">
+            <span class="text-accent font-display font-semibold text-sm uppercase tracking-widest">Sobre mim</span>
+            <h2 class="font-display font-extrabold text-4xl sm:text-5xl text-fore mt-2 leading-tight">
+              Código que<br/><span class="text-gradient">converte.</span>
+            </h2>
+          </div>
+ 
+          <p class="reveal delay-100 text-muted text-base sm:text-lg leading-relaxed">
+            Sou João Gabriel, estudante de <strong class="text-fore font-medium">Informática para a Internet no IFNMG</strong>, apaixonado por criar interfaces digitais que vão além do bonito — elas <em class="text-accent not-italic">trabalham pelo seu negócio</em>.
+          </p>
+ 
+          <p class="reveal delay-200 text-muted text-base sm:text-lg leading-relaxed">
+            Cada projeto é construído com arquitetura limpa, performance de ponta e estratégia de UX focada em uma única meta: <strong class="text-fore font-medium">transformar visitantes em clientes fiéis</strong>.
+          </p>
+ 
+          <div class="reveal delay-300 grid grid-cols-2 gap-3 pt-2">
+            <div class="glass rounded-xl px-4 py-4 border border-accent/10">
+              <div class="text-accent font-display font-bold text-xl mb-1">Design</div>
+              <div class="text-muted text-sm">UI/UX com foco em conversão</div>
+            </div>
+            <div class="glass rounded-xl px-4 py-4 border border-accent/10">
+              <div class="text-accent font-display font-bold text-xl mb-1">Dev</div>
+              <div class="text-muted text-sm">Código limpo e performático</div>
+            </div>
+            <div class="glass rounded-xl px-4 py-4 border border-accent/10">
+              <div class="text-accent font-display font-bold text-xl mb-1">SEO</div>
+              <div class="text-muted text-sm">Visibilidade orgânica real</div>
+            </div>
+            <div class="glass rounded-xl px-4 py-4 border border-accent/10">
+              <div class="text-accent font-display font-bold text-xl mb-1">Mobile</div>
+              <div class="text-muted text-sm">Perfeito em qualquer tela</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+ 
+  <!-- ╔══════════════════════════════════════════╗ -->
+  <!--  SKILLS                                      -->
+  <!-- ╚══════════════════════════════════════════╝ -->
+  <section id="skills" class="relative py-28 px-6">
+    <!-- Background accent -->
+    <div class="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent pointer-events-none"></div>
+ 
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <div class="reveal">
+          <span class="text-accent font-display font-semibold text-sm uppercase tracking-widest">Stack Técnico</span>
+          <h2 class="font-display font-extrabold text-4xl sm:text-5xl text-fore mt-2">
+            Ferramentas de <span class="text-gradient">elite</span>
+          </h2>
+          <p class="text-muted mt-4 max-w-xl mx-auto">Domino o ecossistema completo para entregar experiências digitais premium do início ao fim.</p>
+        </div>
+      </div>
+ 
+      <!-- Skills grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+ 
+        <!-- HTML5 -->
+        <div class="reveal skill-badge rounded-2xl p-5 text-center cursor-default">
+          <div class="w-12 h-12 mx-auto mb-3 flex items-center justify-center">
+            <svg viewBox="0 0 48 48" class="w-10 h-10"><path fill="#E44D26" d="M41 5l-4 40-13 4-13-4L7 5z"/><path fill="#F16529" d="M24 8.6v31.8l10.5-3 3.5-35H24z"/><path fill="#EBEBEB" d="M24 20h-5.5l-.4-4.5H24v-4.4H14.3l.3 3.5 1.2 13H24V20zm0 11.3l-.1.1-4.4-1.2-.3-3.3H14.8l.6 6.5 8.6 2.4.1-.1v-4.4z"/><path fill="#fff" d="M23.9 20v4.4h5.2l-.5 5.7-4.7 1.2v4.4l8.6-2.4.1-.6 1-11.4.1-1.3h-10z"/></svg>
+          </div>
+          <div class="font-display font-bold text-sm text-fore">HTML5</div>
+          <div class="text-accent text-xs mt-1 font-semibold">Expert</div>
+          <div class="w-full h-1 bg-fore/10 rounded-full mt-2 overflow-hidden">
+            <div class="h-full bg-accent rounded-full" style="width:95%"></div>
+          </div>
+        </div>
+ 
+        <!-- CSS3 -->
+        <div class="reveal delay-100 skill-badge rounded-2xl p-5 text-center cursor-default">
+          <div class="w-12 h-12 mx-auto mb-3 flex items-center justify-center">
+            <svg viewBox="0 0 48 48" class="w-10 h-10"><path fill="#1572B6" d="M41 5l-4 40-13 4-13-4L7 5z"/><path fill="#33A9DC" d="M24 8.6v31.8l10.5-3 3.5-35H24z"/><path fill="#EBEBEB" d="M24 20h-5.5l-.4-4.5H24v-4.4H14.3l.3 3.5 1.2 13H24V20zm0 11.3l-.1.1-4.4-1.2-.3-3.3H14.8l.6 6.5 8.6 2.4.1-.1v-4.4z"/><path fill="#fff" d="M23.9 20v4.4h5.2l-.5 5.7-4.7 1.2v4.4l8.6-2.4.1-.6 1-11.4.1-1.3h-10z"/></svg>
+          </div>
+          <div class="font-display font-bold text-sm text-fore">CSS3</div>
+          <div class="text-accent text-xs mt-1 font-semibold">Expert</div>
+          <div class="w-full h-1 bg-fore/10 rounded-full mt-2 overflow-hidden">
+            <div class="h-full bg-accent rounded-full" style="width:92%"></div>
+          </div>
+        </div>
+ 
+        <!-- JavaScript -->
+        <div class="reveal delay-200 skill-badge rounded-2xl p-5 text-center cursor-default">
+          <div class="w-12 h-12 mx-auto mb-3 flex items-center justify-center">
+            <svg viewBox="0 0 48 48" class="w-10 h-10"><path fill="#FFD600" d="M6 42V6h36v36z"/><path fill="#000001" d="M29.538 32.947c.692 1.124 1.444 2.201 3.037 2.201 1.338 0 2.04-.665 2.04-1.585 0-1.101-.726-1.492-2.198-2.133l-.807-.344c-2.329-.988-3.878-2.226-3.878-4.841 0-2.41 1.845-4.244 4.728-4.244 2.053 0 3.528.711 4.592 2.573l-2.514 1.608c-.553-.988-1.151-1.377-2.078-1.377-.946 0-1.549.597-1.549 1.377 0 .964.603 1.354 1.996 1.951l.807.344C36.452 29.645 38 30.839 38 33.523 38 36.415 35.716 38 32.65 38c-2.999 0-4.702-1.505-5.65-3.368l2.538-1.685zm-10.082.006c.548.978 1.044 1.809 2.168 1.809.522 0 1.052-.208 1.052-1.505V22h3.126v11.269c0 2.763-1.629 4.025-4.096 4.025-2.188 0-3.53-1.132-4.187-2.502l1.937-1.839z"/></svg>
+          </div>
+          <div class="font-display font-bold text-sm text-fore">JavaScript</div>
+          <div class="text-accent text-xs mt-1 font-semibold">Avançado</div>
+          <div class="w-full h-1 bg-fore/10 rounded-full mt-2 overflow-hidden">
+            <div class="h-full bg-accent rounded-full" style="width:85%"></div>
+          </div>
+        </div>
+ 
+        <!-- React -->
+        <div class="reveal delay-300 skill-badge rounded-2xl p-5 text-center cursor-default">
+          <div class="w-12 h-12 mx-auto mb-3 flex items-center justify-center">
+            <svg viewBox="0 0 48 48" class="w-10 h-10"><circle cx="24" cy="24" r="4.5" fill="#00BCD4"/><path fill="none" stroke="#00BCD4" stroke-width="2" d="M24 10c7.7 0 14 6.3 14 14S31.7 38 24 38 10 31.7 10 24 16.3 10 24 10z" transform="rotate(60 24 24)"/><path fill="none" stroke="#00BCD4" stroke-width="2" d="M24 10c7.7 0 14 6.3 14 14S31.7 38 24 38 10 31.7 10 24 16.3 10 24 10z" transform="rotate(-60 24 24)"/><ellipse cx="24" cy="24" rx="14" ry="5.5" fill="none" stroke="#00BCD4" stroke-width="2"/></svg>
+          </div>
+          <div class="font-display font-bold text-sm text-fore">React</div>
+          <div class="text-accent text-xs mt-1 font-semibold">Intermediário</div>
+          <div class="w-full h-1 bg-fore/10 rounded-full mt-2 overflow-hidden">
+            <div class="h-full bg-accent rounded-full" style="width:75%"></div>
+          </div>
+        </div>
+ 
+        <!-- Next.js -->
+        <div class="reveal delay-400 skill-badge rounded-2xl p-5 text-center cursor-default">
+          <div class="w-12 h-12 mx-auto mb-3 flex items-center justify-center">
+            <svg viewBox="0 0 48 48" class="w-10 h-10"><circle cx="24" cy="24" r="20" fill="#fff"/><path d="M30.7 31.8 18.6 17H17v14h2v-11l10.7 13.2c.3-.1.7-.3 1-.4z" fill="#000"/><path d="M29 17h2v14h-2z" fill="#000"/></svg>
+          </div>
+          <div class="font-display font-bold text-sm text-fore">Next.js</div>
+          <div class="text-accent text-xs mt-1 font-semibold">Intermediário</div>
+          <div class="w-full h-1 bg-fore/10 rounded-full mt-2 overflow-hidden">
+            <div class="h-full bg-accent rounded-full" style="width:70%"></div>
+          </div>
+        </div>
+ 
+        <!-- Tailwind CSS -->
+        <div class="reveal skill-badge rounded-2xl p-5 text-center cursor-default">
+          <div class="w-12 h-12 mx-auto mb-3 flex items-center justify-center">
+            <svg viewBox="0 0 48 48" class="w-10 h-10"><path fill="#00BCD4" d="M24 8C16 8 11 12 9 20c3-4 6.5-5.5 10.5-4.5 2.28.57 3.91 2.22 5.72 4.05C28.16 22.61 31.3 26 38 26c8 0 13-4 15-12-3 4-6.5 5.5-10.5 4.5-2.28-.57-3.91-2.22-5.72-4.05C33.84 11.39 30.7 8 24 8zM9 26C1 26-4 30-6 38c3-4 6.5-5.5 10.5-4.5 2.28.57 3.91 2.22 5.72 4.05C13.16 40.61 16.3 44 23 44c8 0 13-4 15-12-3 4-6.5 5.5-10.5 4.5-2.28-.57-3.91-2.22-5.72-4.05C18.84 29.39 15.7 26 9 26z"/></svg>
+          </div>
+          <div class="font-display font-bold text-sm text-fore">Tailwind</div>
+          <div class="text-accent text-xs mt-1 font-semibold">Expert</div>
+          <div class="w-full h-1 bg-fore/10 rounded-full mt-2 overflow-hidden">
+            <div class="h-full bg-accent rounded-full" style="width:93%"></div>
+          </div>
+        </div>
+ 
+        <!-- Firebase -->
+        <div class="reveal delay-100 skill-badge rounded-2xl p-5 text-center cursor-default">
+          <div class="w-12 h-12 mx-auto mb-3 flex items-center justify-center">
+            <svg viewBox="0 0 48 48" class="w-10 h-10"><path fill="#FF8F00" d="M8 37L12.8 8.3l9.3 16.5z"/><path fill="#FFA000" d="M30.7 23.3L24 12 8 37z"/><path fill="#FF6F00" d="M8 37l1.4-1 21.3-12.7L24 12z"/><path fill="#FFC400" d="M24 12l6.7 11.3L42 24 30.7 23.3z"/><path fill="#FFA000" d="M8 37l34 5-11.3-18.7z"/><path fill="#FF8F00" d="M42 42L8 37l34 5z"/><path fill="#FFC400" d="M42 42l-11.3-18.7L42 24z"/></svg>
+          </div>
+          <div class="font-display font-bold text-sm text-fore">Firebase</div>
+          <div class="text-accent text-xs mt-1 font-semibold">Intermediário</div>
+          <div class="w-full h-1 bg-fore/10 rounded-full mt-2 overflow-hidden">
+            <div class="h-full bg-accent rounded-full" style="width:68%"></div>
+          </div>
+        </div>
+ 
+        <!-- UI/UX Design -->
+        <div class="reveal delay-200 skill-badge rounded-2xl p-5 text-center cursor-default">
+          <div class="w-12 h-12 mx-auto mb-3 flex items-center justify-center">
+            <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none"><rect x="6" y="6" width="16" height="16" rx="4" fill="#10B981"/><rect x="26" y="6" width="16" height="16" rx="4" fill="#064E3B" stroke="#10B981" stroke-width="1.5"/><rect x="6" y="26" width="16" height="16" rx="4" fill="#064E3B" stroke="#10B981" stroke-width="1.5"/><circle cx="34" cy="34" r="8" fill="#10B981" opacity="0.8"/></svg>
+          </div>
+          <div class="font-display font-bold text-sm text-fore">UI/UX</div>
+          <div class="text-accent text-xs mt-1 font-semibold">Avançado</div>
+          <div class="w-full h-1 bg-fore/10 rounded-full mt-2 overflow-hidden">
+            <div class="h-full bg-accent rounded-full" style="width:82%"></div>
+          </div>
+        </div>
+ 
+        <!-- SEO -->
+        <div class="reveal delay-300 skill-badge rounded-2xl p-5 text-center cursor-default">
+          <div class="w-12 h-12 mx-auto mb-3 flex items-center justify-center">
+            <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none"><circle cx="20" cy="20" r="13" stroke="#10B981" stroke-width="2.5"/><path d="M30 30l10 10" stroke="#10B981" stroke-width="2.5" stroke-linecap="round"/><path d="M15 20h10M20 15v10" stroke="#10B981" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="font-display font-bold text-sm text-fore">SEO</div>
+          <div class="text-accent text-xs mt-1 font-semibold">Avançado</div>
+          <div class="w-full h-1 bg-fore/10 rounded-full mt-2 overflow-hidden">
+            <div class="h-full bg-accent rounded-full" style="width:78%"></div>
+          </div>
+        </div>
+ 
+        <!-- Git -->
+        <div class="reveal delay-400 skill-badge rounded-2xl p-5 text-center cursor-default">
+          <div class="w-12 h-12 mx-auto mb-3 flex items-center justify-center">
+            <svg viewBox="0 0 48 48" class="w-10 h-10"><path fill="#F34F29" d="M44.5 21.2L26.8 3.5a2.98 2.98 0 00-4.2 0L18.5 7.6l5.3 5.3a3.54 3.54 0 014.5 4.5l5.1 5.1a3.54 3.54 0 013.7 5.8 3.55 3.55 0 01-4.9 0 3.55 3.55 0 01-.7-3.9l-4.8-4.8V30a3.54 3.54 0 01.9 6.4 3.55 3.55 0 01-4.9-3.2 3.55 3.55 0 012-3.2v-10a3.54 3.54 0 01-1.9-4.7l-5.2-5.2-13.7 13.7a2.98 2.98 0 000 4.2l17.7 17.7a2.98 2.98 0 004.2 0l17.6-17.6a2.98 2.98 0 00.1-4.1z"/></svg>
+          </div>
+          <div class="font-display font-bold text-sm text-fore">Git</div>
+          <div class="text-accent text-xs mt-1 font-semibold">Avançado</div>
+          <div class="w-full h-1 bg-fore/10 rounded-full mt-2 overflow-hidden">
+            <div class="h-full bg-accent rounded-full" style="width:80%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+ 
+  <!-- ╔══════════════════════════════════════════╗ -->
+  <!--  PROJETOS                                    -->
+  <!-- ╚══════════════════════════════════════════╝ -->
+  <section id="projetos" class="relative py-28 px-6 overflow-hidden">
+    <div class="absolute inset-0 bg-radial-green opacity-40 pointer-events-none"></div>
+ 
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <div class="reveal">
+          <span class="text-accent font-display font-semibold text-sm uppercase tracking-widest">Portfólio</span>
+          <h2 class="font-display font-extrabold text-4xl sm:text-5xl text-fore mt-2">
+            Projetos <span class="text-gradient">reais</span>.<br/>Resultados reais.
+          </h2>
+          <p class="text-muted mt-4 max-w-xl mx-auto">Cada projeto foi construído com atenção obsessiva aos detalhes, performance e experiência do usuário.</p>
+        </div>
+      </div>
+ 
+      <div class="space-y-8">
+ 
+        <!-- Project 1: Mimos da Mima -->
+        <div class="reveal project-card">
+          <div class="grid lg:grid-cols-2 gap-0">
+            <div class="img-wrap h-72 lg:h-auto relative">
+              <img src="https://api.microlink.io/?url=https%3A%2F%2Fjaogmb16.github.io%2Fmimosdamima%2F&screenshot=true&meta=false&embed=screenshot.url"
+                   alt="Mimos da Mima Doceria"
+                   class="h-full w-full object-cover object-top min-h-64"
+                   loading="lazy"
+                   onerror="this.src='https://placehold.co/800x500/064E3B/10B981?text=Mimos+da+Mima'"/>
+              <div class="absolute inset-0 bg-gradient-to-r from-transparent to-bg/60 lg:block hidden"></div>
+              <div class="absolute top-4 left-4">
+                <span class="glass px-3 py-1 rounded-full text-accent text-xs font-display font-semibold border border-accent/30">Landing Page</span>
+              </div>
+            </div>
+            <div class="flex flex-col justify-center p-8 lg:p-12">
+              <div class="text-accent font-display text-sm font-semibold uppercase tracking-widest mb-3">01 — Confeitaria</div>
+              <h3 class="font-display font-extrabold text-3xl text-fore mb-4">Mimos da Mima<br/><span class="text-muted font-semibold text-xl">Doceria</span></h3>
+              <p class="text-muted text-base leading-relaxed mb-6">Landing page encantadora para confeitaria artesanal, focada em visual apetitoso e pedidos rápidos. Design que desperta o apetite e impulsiona conversões.</p>
+              <div class="flex flex-wrap gap-2 mb-8">
+                <span class="text-xs px-3 py-1 rounded-full glass border border-accent/20 text-accent/80">HTML5</span>
+                <span class="text-xs px-3 py-1 rounded-full glass border border-accent/20 text-accent/80">CSS3</span>
+                <span class="text-xs px-3 py-1 rounded-full glass border border-accent/20 text-accent/80">JavaScript</span>
+                <span class="text-xs px-3 py-1 rounded-full glass border border-accent/20 text-accent/80">UI/UX</span>
+              </div>
+              <a href="https://jaogmb16.github.io/mimosdamima/" target="_blank" rel="noopener noreferrer"
+                 class="btn-glow inline-flex items-center gap-3 px-6 py-3.5 rounded-xl text-sm self-start">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                Visitar Site Ao Vivo
+              </a>
+            </div>
+          </div>
+        </div>
+ 
+        <!-- Project 2: In House Pizzaria -->
+        <div class="reveal project-card">
+          <div class="grid lg:grid-cols-2 gap-0">
+            <div class="flex flex-col justify-center p-8 lg:p-12 order-2 lg:order-1">
+              <div class="text-accent font-display text-sm font-semibold uppercase tracking-widest mb-3">02 — Gastronomia</div>
+              <h3 class="font-display font-extrabold text-3xl text-fore mb-4">Pizzaria In House<br/><span class="text-muted font-semibold text-xl">Menu Digital Premium</span></h3>
+              <p class="text-muted text-base leading-relaxed mb-6">Sistema de menu digital e apresentação premium para pizzarias que buscam sofisticação. Uma vitrine elegante que conquista clientes antes mesmo da primeira mordida.</p>
+              <div class="flex flex-wrap gap-2 mb-8">
+                <span class="text-xs px-3 py-1 rounded-full glass border border-accent/20 text-accent/80">HTML5</span>
+                <span class="text-xs px-3 py-1 rounded-full glass border border-accent/20 text-accent/80">CSS3</span>
+                <span class="text-xs px-3 py-1 rounded-full glass border border-accent/20 text-accent/80">JavaScript</span>
+                <span class="text-xs px-3 py-1 rounded-full glass border border-accent/20 text-accent/80">Design</span>
+              </div>
+              <a href="https://jaogmb16.github.io/In-House-Pizzaria/" target="_blank" rel="noopener noreferrer"
+                 class="btn-glow inline-flex items-center gap-3 px-6 py-3.5 rounded-xl text-sm self-start">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                Visitar Site Ao Vivo
+              </a>
+            </div>
+            <div class="img-wrap h-72 lg:h-auto relative order-1 lg:order-2">
+              <img src="https://api.microlink.io/?url=https%3A%2F%2Fjaogmb16.github.io%2FIn-House-Pizzaria%2F&screenshot=true&meta=false&embed=screenshot.url"
+                   alt="Pizzaria In House"
+                   class="h-full w-full object-cover object-top min-h-64"
+                   loading="lazy"
+                   onerror="this.src='https://placehold.co/800x500/064E3B/10B981?text=Pizzaria+In+House'"/>
+              <div class="absolute inset-0 bg-gradient-to-l from-transparent to-bg/60 lg:block hidden"></div>
+              <div class="absolute top-4 right-4">
+                <span class="glass px-3 py-1 rounded-full text-accent text-xs font-display font-semibold border border-accent/30">Menu Digital</span>
+              </div>
+            </div>
+          </div>
+        </div>
+ 
+        <!-- Project 3: TerraFactum -->
+        <div class="reveal project-card">
+          <div class="grid lg:grid-cols-2 gap-0">
+            <div class="img-wrap h-72 lg:h-auto relative">
+              <img src="https://api.microlink.io/?url=https%3A%2F%2Fjaogmb16.github.io%2FTerraFactum%2F&screenshot=true&meta=false&embed=screenshot.url"
+                   alt="TerraFactum Terrários"
+                   class="h-full w-full object-cover object-top min-h-64"
+                   loading="lazy"
+                   onerror="this.src='https://placehold.co/800x500/064E3B/10B981?text=TerraFactum'"/>
+              <div class="absolute inset-0 bg-gradient-to-r from-transparent to-bg/60 lg:block hidden"></div>
+              <div class="absolute top-4 left-4">
+                <span class="glass px-3 py-1 rounded-full text-accent text-xs font-display font-semibold border border-accent/30">E-commerce</span>
+              </div>
+            </div>
+            <div class="flex flex-col justify-center p-8 lg:p-12">
+              <div class="text-accent font-display text-sm font-semibold uppercase tracking-widest mb-3">03 — E-commerce</div>
+              <h3 class="font-display font-extrabold text-3xl text-fore mb-4">TerraFactum<br/><span class="text-muted font-semibold text-xl">Loja de Terrários</span></h3>
+              <p class="text-muted text-base leading-relaxed mb-6">E-commerce minimalista e orgânico para venda de terrários artesanais. Uma experiência de compra que conecta o cliente à natureza, gerando confiança e desejo.</p>
+              <div class="flex flex-wrap gap-2 mb-8">
+                <span class="text-xs px-3 py-1 rounded-full glass border border-accent/20 text-accent/80">E-commerce</span>
+                <span class="text-xs px-3 py-1 rounded-full glass border border-accent/20 text-accent/80">JavaScript</span>
+                <span class="text-xs px-3 py-1 rounded-full glass border border-accent/20 text-accent/80">UI/UX</span>
+                <span class="text-xs px-3 py-1 rounded-full glass border border-accent/20 text-accent/80">SEO</span>
+              </div>
+              <a href="https://jaogmb16.github.io/TerraFactum/" target="_blank" rel="noopener noreferrer"
+                 class="btn-glow inline-flex items-center gap-3 px-6 py-3.5 rounded-xl text-sm self-start">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                Visitar Site Ao Vivo
+              </a>
+            </div>
+          </div>
+        </div>
+ 
+        <!-- Project 4: Hax Empregos -->
+        <div class="reveal project-card">
+          <div class="grid lg:grid-cols-2 gap-0">
+            <div class="flex flex-col justify-center p-8 lg:p-12 order-2 lg:order-1">
+              <div class="text-accent font-display text-sm font-semibold uppercase tracking-widest mb-3">04 — Plataforma</div>
+              <h3 class="font-display font-extrabold text-3xl text-fore mb-4">Hax Empregos<br/><span class="text-muted font-semibold text-xl">Plataforma de Vagas</span></h3>
+              <p class="text-muted text-base leading-relaxed mb-6">Plataforma robusta para conexão entre patrões e funcionários, com foco em usabilidade e gestão de vagas. Uma solução completa que simplifica o processo de recrutamento.</p>
+              <div class="flex flex-wrap gap-2 mb-8">
+                <span class="text-xs px-3 py-1 rounded-full glass border border-accent/20 text-accent/80">Plataforma</span>
+                <span class="text-xs px-3 py-1 rounded-full glass border border-accent/20 text-accent/80">JavaScript</span>
+                <span class="text-xs px-3 py-1 rounded-full glass border border-accent/20 text-accent/80">UX Design</span>
+                <span class="text-xs px-3 py-1 rounded-full glass border border-accent/20 text-accent/80">Firebase</span>
+              </div>
+              <a href="https://jaogmb16.github.io/HaxEmpregos/" target="_blank" rel="noopener noreferrer"
+                 class="btn-glow inline-flex items-center gap-3 px-6 py-3.5 rounded-xl text-sm self-start">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                Visitar Site Ao Vivo
+              </a>
+            </div>
+            <div class="img-wrap h-72 lg:h-auto relative order-1 lg:order-2">
+              <img src="https://api.microlink.io/?url=https%3A%2F%2Fjaogmb16.github.io%2FHaxEmpregos%2F&screenshot=true&meta=false&embed=screenshot.url"
+                   alt="Hax Empregos"
+                   class="h-full w-full object-cover object-top min-h-64"
+                   loading="lazy"
+                   onerror="this.src='https://placehold.co/800x500/064E3B/10B981?text=Hax+Empregos'"/>
+              <div class="absolute inset-0 bg-gradient-to-l from-transparent to-bg/60 lg:block hidden"></div>
+              <div class="absolute top-4 right-4">
+                <span class="glass px-3 py-1 rounded-full text-accent text-xs font-display font-semibold border border-accent/30">Plataforma</span>
+              </div>
+            </div>
+          </div>
+        </div>
+ 
+      </div>
+    </div>
+  </section>
+ 
+ 
+  <!-- ╔══════════════════════════════════════════╗ -->
+  <!--  CTA BAND                                    -->
+  <!-- ╚══════════════════════════════════════════╝ -->
+  <section class="relative py-20 px-6 overflow-hidden">
+    <div class="absolute inset-0 bg-primary/20 pointer-events-none"></div>
+    <div class="absolute inset-0 grid-dots opacity-20 pointer-events-none"></div>
+    <!-- Top accent line -->
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/50 to-transparent"></div>
+    <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/50 to-transparent"></div>
+ 
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <div class="reveal">
+        <div class="text-accent font-display font-semibold text-6xl lg:text-8xl font-extrabold opacity-10 absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap select-none">"</div>
+        <blockquote class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-fore leading-tight mb-6 relative">
+          Seu próximo projeto merece mais do que um template.<br/>
+          <span class="text-gradient">Merece uma estratégia.</span>
+        </blockquote>
+        <p class="text-muted text-base mb-10 max-w-lg mx-auto">Design personalizado, código sob medida e uma visão de negócio que transforma sua presença digital em uma máquina de conversão.</p>
+        <a href="https://wa.me/5538991260787?text=Ol%C3%A1%20Jo%C3%A3o%20Gabriel%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20um%20or%C3%A7amento."
+           target="_blank" rel="noopener noreferrer"
+           class="btn-glow inline-flex items-center gap-3 px-10 py-5 rounded-2xl text-base">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.554 4.122 1.522 5.852L.057 23.943l6.243-1.437A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.88 0-3.645-.518-5.16-1.42l-.368-.219-3.807.876.906-3.714-.242-.38A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Quero meu projeto agora
+        </a>
+      </div>
+    </div>
+  </section>
+ 
+ 
+  <!-- ╔══════════════════════════════════════════╗ -->
+  <!--  CONTATO                                     -->
+  <!-- ╚══════════════════════════════════════════╝ -->
+  <section id="contato" class="relative py-28 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16">
+        <div class="reveal">
+          <span class="text-accent font-display font-semibold text-sm uppercase tracking-widest">Contato</span>
+          <h2 class="font-display font-extrabold text-4xl sm:text-5xl text-fore mt-2">
+            Vamos <span class="text-gradient">conversar</span>?
+          </h2>
+          <p class="text-muted mt-4 max-w-lg mx-auto">Respondo rapidamente. Escolha o canal que preferir e vamos dar vida ao seu projeto.</p>
+        </div>
+      </div>
+ 
+      <div class="grid sm:grid-cols-3 gap-5 mb-12">
+ 
+        <!-- WhatsApp -->
+        <a href="https://wa.me/5538991260787?text=Ol%C3%A1%20Jo%C3%A3o%20Gabriel%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20um%20or%C3%A7amento."
+           target="_blank" rel="noopener noreferrer"
+           class="reveal group glass-dark rounded-2xl p-8 text-center border border-accent/10 hover:border-accent/40 transition-all duration-300 hover:-translate-y-2 hover:shadow-glow-lg">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-green-500/10 border border-green-500/30 flex items-center justify-center group-hover:bg-green-500/20 transition-colors">
+            <svg class="w-8 h-8 text-green-400" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.554 4.122 1.522 5.852L.057 23.943l6.243-1.437A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.88 0-3.645-.518-5.16-1.42l-.368-.219-3.807.876.906-3.714-.242-.38A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          </div>
+          <div class="font-display font-bold text-fore text-lg mb-1">WhatsApp</div>
+          <div class="text-muted text-sm mb-3">(38) 99126-0787</div>
+          <div class="text-accent text-xs font-display font-semibold uppercase tracking-wide">Mensagem direta →</div>
+        </a>
+ 
+        <!-- Instagram -->
+        <a href="https://instagram.com/jao_gmb" target="_blank" rel="noopener noreferrer"
+           class="reveal delay-100 group glass-dark rounded-2xl p-8 text-center border border-accent/10 hover:border-pink-500/40 transition-all duration-300 hover:-translate-y-2" style="--tw-shadow-color: rgba(236,72,153,0.2)">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-pink-500/10 border border-pink-500/30 flex items-center justify-center group-hover:bg-pink-500/20 transition-colors">
+            <svg class="w-8 h-8 text-pink-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </div>
+          <div class="font-display font-bold text-fore text-lg mb-1">Instagram</div>
+          <div class="text-muted text-sm mb-3">@jao_gmb</div>
+          <div class="text-pink-400 text-xs font-display font-semibold uppercase tracking-wide">Ver perfil →</div>
+        </a>
+ 
+        <!-- Email -->
+        <a href="mailto:jaogmb16@gmail.com"
+           class="reveal delay-200 group glass-dark rounded-2xl p-8 text-center border border-accent/10 hover:border-blue-500/40 transition-all duration-300 hover:-translate-y-2">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center group-hover:bg-blue-500/20 transition-colors">
+            <svg class="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <div class="font-display font-bold text-fore text-lg mb-1">E-mail</div>
+          <div class="text-muted text-sm mb-3">jaogmb16@gmail.com</div>
+          <div class="text-blue-400 text-xs font-display font-semibold uppercase tracking-wide">Enviar e-mail →</div>
+        </a>
+      </div>
+ 
+      <!-- Final CTA banner -->
+      <div class="reveal glass rounded-2xl p-8 sm:p-10 border border-accent/20 text-center relative overflow-hidden">
+        <div class="absolute -top-10 -right-10 w-40 h-40 bg-accent/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-primary/30 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="relative z-10">
+          <div class="text-accent font-display font-semibold text-sm uppercase tracking-widest mb-3">Resposta em até 24h</div>
+          <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-fore mb-3">Pronto para começar seu projeto?</h3>
+          <p class="text-muted text-base mb-8 max-w-md mx-auto">Descreva sua ideia e receba uma proposta personalizada. Sem compromisso, sem enrolação.</p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="https://wa.me/5538991260787?text=Ol%C3%A1%20Jo%C3%A3o%20Gabriel%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20um%20or%C3%A7amento."
+               target="_blank" rel="noopener noreferrer"
+               class="btn-glow px-8 py-4 rounded-2xl text-base flex items-center gap-3 w-full sm:w-auto justify-center">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.554 4.122 1.522 5.852L.057 23.943l6.243-1.437A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.88 0-3.645-.518-5.16-1.42l-.368-.219-3.807.876.906-3.714-.242-.38A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+              Falar no WhatsApp
+            </a>
+            <a href="mailto:jaogmb16@gmail.com" class="btn-outline px-8 py-4 rounded-2xl text-base w-full sm:w-auto text-center">
+              Enviar E-mail
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+ 
+  <!-- ╔══════════════════════════════════════════╗ -->
+  <!--  FOOTER                                      -->
+  <!-- ╚══════════════════════════════════════════╝ -->
+  <footer class="border-t border-accent/10 py-10 px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-accent flex items-center justify-center font-display font-extrabold text-bg text-sm">JG</div>
+        <span class="text-muted text-sm">© <span id="copyright-year">2025</span> João Gabriel. Todos os direitos reservados.</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="https://wa.me/5538991260787" target="_blank" rel="noopener noreferrer" class="text-muted hover:text-accent transition-colors" aria-label="WhatsApp">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.554 4.122 1.522 5.852L.057 23.943l6.243-1.437A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.88 0-3.645-.518-5.16-1.42l-.368-.219-3.807.876.906-3.714-.242-.38A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        </a>
+        <a href="https://instagram.com/jao_gmb" target="_blank" rel="noopener noreferrer" class="text-muted hover:text-pink-400 transition-colors" aria-label="Instagram">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        <a href="mailto:jaogmb16@gmail.com" class="text-muted hover:text-blue-400 transition-colors" aria-label="Email">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+ 
+ 
+  <!-- ╔══════════════════════════════════════════╗ -->
+  <!--  SCRIPTS                                     -->
+  <!-- ╚══════════════════════════════════════════╝ -->
+  <script>
+    // ── Respeitar preferência de movimento reduzido (acessibilidade) ─
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ── Sticky navbar glass on scroll ──────────────────────────────
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        navbar.classList.add('glass-dark', 'shadow-lg');
+      } else {
+        navbar.classList.remove('glass-dark', 'shadow-lg');
+      }
+    }, { passive: true });
+
+    // ── Mobile menu toggle (com aria-expanded) ──────────────────────
+    const menuBtn    = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+    function closeMobile() {
+      mobileMenu.classList.add('hidden');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    // ── Scroll reveal ───────────────────────────────────────────────
+    if (prefersReducedMotion) {
+      // Para usuários com sensibilidade a movimento: mostrar tudo imediatamente
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    } else {
+      const revealEls = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+      revealEls.forEach(el => revealObserver.observe(el));
+    }
+
+    // ── Smooth active link highlight ────────────────────────────────
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.style.color = '';
+            if (link.getAttribute('href') === '#' + entry.target.id) {
+              link.style.color = '#10B981';
+            }
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+
+    sections.forEach(s => sectionObserver.observe(s));
+
+    // ── Skill bar animation (corrigido: aguarda reveal antes de animar)
+    if (!prefersReducedMotion) {
+      const skillBars = document.querySelectorAll('.skill-badge .h-full');
+      skillBars.forEach(bar => {
+        const targetWidth = bar.style.width || '0%';
+        bar.style.width = '0%';
+        bar.style.transition = 'none';
+
+        const badge = bar.closest('.skill-badge');
+        const badgeObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              // Aguarda o reveal terminar antes de animar a barra
+              setTimeout(() => {
+                bar.style.transition = 'width 1.1s cubic-bezier(.16,1,.3,1)';
+                bar.style.width = targetWidth;
+              }, 400);
+              badgeObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.5 });
+
+        if (badge) badgeObserver.observe(badge);
+      });
+    } else {
+      // Sem animação: exibe barras direto no tamanho final
+      document.querySelectorAll('.skill-badge .h-full').forEach(bar => {
+        bar.style.transition = 'none';
+      });
+    }
+
+    // ── Copyright: ano dinâmico ────────────────────────────────────
+    const yearEl = document.getElementById('copyright-year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+  </script>
+ 
+</body>
+</html>
